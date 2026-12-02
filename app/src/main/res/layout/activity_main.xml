@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="股票代码（逗号分隔）"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/etCodes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="如：sh600519,sz000001,hk00700,usAAPL"
+        android:text="sh600519,sz000001" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="A股：sh/sz + 6位代码；港股：hk + 5位代码；美股：us + 代码"
+        android:textSize="12sp"
+        android:textColor="#888888" />
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="开启状态栏行情" />
+
+    <Button
+        android:id="@+id/btnStop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="关闭" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="显示模式"
+        android:textSize="14sp" />
+
+    <RadioGroup
+        android:id="@+id/rgMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="4dp">
+
+        <RadioButton
+            android:id="@+id/rbPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="只显示价格（最隐蔽）：1980.00"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rbPct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="只显示百分比：+1.25%" />
+
+        <RadioButton
+            android:id="@+id/rbFull"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="完整模式：茅台 1980.00 +1.25%" />
+
+        <RadioButton
+            android:id="@+id/rbClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="伪装时钟：09:41:80（末两位是价格尾数）" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="位置微调（对齐你的时钟，荣耀100Pro 建议先试 X=70 Y=6）"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <EditText
+            android:id="@+id/etX"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:inputType="number"
+            android:hint="水平偏移 X" />
+
+        <EditText
+            android:id="@+id/etY"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:inputType="number"
+            android:hint="垂直偏移 Y" />
+    </LinearLayout>
+</LinearLayout>
