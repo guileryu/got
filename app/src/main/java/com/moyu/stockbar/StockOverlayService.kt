@@ -85,7 +85,7 @@ class StockOverlayService : Service() {
                 val conn = url.openConnection() as HttpURLConnection
                 conn.connectTimeout = 4000
                 conn.readTimeout = 4000
-                val body = conn.inputStream.readBytes().toString(Charsets.forName("GBK"))
+                val body = conn.inputStream.bufferedReader(charset("GBK")).use { it.readText() }
                 conn.disconnect()
 
                 val parts = mutableListOf<String>()
@@ -130,7 +130,7 @@ class StockOverlayService : Service() {
 
     private fun buildNotification(content: String = "记事本正在运行"): Notification {
         val ch = NotificationChannel("stock", "后台服务", NotificationManager.IMPORTANCE_MIN)
-        getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+        getSystemService(NotificationManager::class.java)?.createNotificationChannel(ch)
         return Notification.Builder(this, "stock")
             .setContentTitle(content)
             .setSmallIcon(android.R.drawable.ic_menu_edit)
@@ -141,7 +141,7 @@ class StockOverlayService : Service() {
 
     private fun updateNotification(content: String) {
         getSystemService(NotificationManager::class.java)
-            .notify(1, buildNotification(content))
+            ?.notify(1, buildNotification(content))
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
